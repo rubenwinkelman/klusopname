@@ -1,0 +1,29 @@
+{
+  "name": "slimme-video-schouw",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:worker": "npm run build && wrangler dev",
+    "dev:local": "npm run build && wrangler dev --config wrangler.local.jsonc --persist-to .wrangler/state",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "cf-typegen": "wrangler types",
+    "db:migrate:local": "wrangler d1 migrations apply schouw-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply schouw-db --remote",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "hono": "^4.7.0",
+    "preact": "^10.25.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261208.1",
+    "@preact/preset-vite": "^2.9.3",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "wrangler": "^4.0.0"
+  }
+}
